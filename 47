@@ -1,0 +1,52 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double R, a, b, c;
+    double x, y, z;
+
+    cout << "Enter circle radius: ";
+    cin >> R;
+
+    cout << "Enter square side: ";
+    cin >> a;
+
+    cout << "Enter rectangle sides: ";
+    cin >> b >> c;
+
+    cout << "Enter triangle sides: ";
+    cin >>x>>y>>z;
+
+    if (R <= 0 || a <= 0 || b <= 0 || c <= 0 ||
+        x <= 0 || y <= 0 || z <= 0 ||
+        x + y <= z || x + z <= y || y + z <= x) {
+        cout << "Invalid dimensions." << endl;
+        return 0;
+    }
+
+    double PI = acos(-1.0);
+
+    double S1 = PI * R * R;
+    double S2 = a * a;
+    double S3 = b * c;
+
+    double p = (x + y + z) / 2;
+    double S4 = sqrt(p * (p - x) * (p - y) * (p - z));
+
+    double maxS = max(max(S1, S2), max(S3, S4));
+
+    cout << "Circle: " << S1 << endl;
+    cout << "Square: " << S2 << endl;
+    cout << "Rectangle: " << S3 << endl;
+    cout << "Triangle: " << S4 << endl;
+
+    cout << "Largest area:" << endl;
+
+    if (abs(S1 - maxS) < 1e-9) cout << "Circle" << endl;
+    if (abs(S2 - maxS) < 1e-9) cout << "Square" << endl;
+    if (abs(S3 - maxS) < 1e-9) cout << "Rectangle" << endl;
+    if (abs(S4 - maxS) < 1e-9) cout << "Triangle" << endl;
+
+    return 0;
+}
