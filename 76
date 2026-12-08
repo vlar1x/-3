@@ -1,0 +1,36 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double x0, y0, x1, y1, R;
+
+    cout << "Enter point coordinates: ";
+    cin >> x0 >> y0;
+
+    cout << "Enter circle center coordinates: ";
+    cin >> x1 >> y1;
+
+    cout << "Enter radius: ";
+    cin >> R;
+
+    if (R < 0) {
+        cout << "Invalid radius." << endl;
+        return 0;
+    }
+
+    double D = (x0 - x1) * (x0 - x1) +
+               (y0 - y1) * (y0 - y1);
+
+    double R2 = R * R;
+
+    if (D < R2 - 1e-9) {
+        cout << "The point is inside the circle" << endl;
+    } else if (abs(D - R2) <= 1e-9) {
+        cout << "The point is on the circle" << endl;
+    } else {
+        cout << "The point is outsde the circle" << endl;
+    }
+
+    return 0;
+}
