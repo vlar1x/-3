@@ -3,7 +3,7 @@
 using namespace std;
 
 int main() {
-    double x0, y0, x1, y1, R;
+    double x0, y0, x1, y1, R; 
 
     cout << "Enter point coordinates: ";
     cin >> x0 >> y0;
