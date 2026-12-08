@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c, d;
+
+    cout << "Enter table dimensions a and b: ";
+    cin >> a >> b;
+
+    cout << "Enter rectangle dimensions c and d: ";
+    cin >> c >> d;
+
+    int first = (a / c) * (b / d);
+    int second = (a / d) * (b / c);
+
+    cout << "First arrangement: " << first << endl;
+    cout << "Second arrangement: " << second << endl;
+
+    if (first > second) {
+        cout << "The first arrangement is better." << endl;
+    }
+    else if (second > first) {
+        cout << "The second arrangement is better." << endl;
+    }
+    else {
+        cout << "Both arrangements are equally good." << endl;
+    }
+
+    return 0;
+}
