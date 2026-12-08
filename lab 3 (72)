@@ -1,0 +1,22 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int A, B;
+
+    cout << "Enter A: ";
+    cin >> A;
+
+    cout << "Enter B: ";
+    cin >> B;
+
+    long long sum = (long long)A + B;
+
+    if (sum > 32767) {
+        cout << "Overflow!" << endl;
+    } else {
+        cout << "Sum = " << sum << endl;
+    }
+
+    return 0;
+}
