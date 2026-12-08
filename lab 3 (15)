@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c, d;
+
+    cout << "Enter table dimensions: ";
+    cin >> a >> b;
+
+    cout << "Enter rectangle dimensions: ";
+    cin >> c >> d;
+
+    if (a <= b || c <= d || b <= 0 || d <= 0) {
+        cout << "Invalid dimensions." << endl;
+        return 0;
+    }
+
+    long long first = (a / c) * (b / d);
+    long long second = (a / d) * (b / c);
+
+    cout << "First arrangement: " << first << endl;
+    cout << "Second arrangement: " << second << endl;
+
+    if (first > second) {
+        cout << "First arrangement is better." << endl;
+    } else if (second > first) {
+        cout << "Second arrangement is better." << endl;
+    } else {
+        cout << "Both arrangements are equal." << endl;
+    }
+
+    return 0;
+}
