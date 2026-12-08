@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter a number from 10 to 99.: ";
+    cin >> n;
+
+    if (n < 10 || n > 99) {
+        cout << "The number must be two-digit." << endl;
+        return 0;
+    }
+
+    int first = n / 10;
+    int second = n % 10;
+
+    if (first > second) {
+        cout << "The first number is bigger.." << endl;
+    } else if (second > first) {
+        cout << "The second number is bigger." << endl;
+    } else {
+        cout << "Both numbers are equal." << endl;
+    }
+
+    if (first == second) {
+        cout << "The numbers are identical." << endl;
+    } else {
+        cout << "The numbers aren`t identical." << endl;
+    }
+
+    return 0;
+}
