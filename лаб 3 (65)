@@ -4,7 +4,7 @@
 #include <vector>
 using namespace std;
 
-int main() {
+int main() { 
 	double x;
 	cout << "Enter x: ";
 	cin >> x;
